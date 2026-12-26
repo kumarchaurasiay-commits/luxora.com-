@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LUXORA — discover elevated everyday style.">
+<title>LUXORA | Luxury Lifestyle</title>
+<style>
+:root{--ink:#11110f;--gold:#c9a86a;--cream:#f7f5f0;--muted:#77736b;--line:#e7e2d8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:#111;color:#e7d5ae;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:2px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:29px;letter-spacing:5px}.logo span{color:var(--gold)}
+nav{display:flex;gap:25px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.actions{display:flex;gap:16px;align-items:center}.iconbtn{border:0;background:none;font-size:20px;color:#222;position:relative}
+.count{position:absolute;top:-7px;right:-9px;background:var(--gold);color:#111;border-radius:50%;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center}
+.hero{min-height:490px;background:linear-gradient(90deg,rgba(8,8,8,.86),rgba(8,8,8,.18)),radial-gradient(circle at 76% 45%,#796443 0,#29251e 30%,#10100f 67%);color:white;display:flex;align-items:center;padding:65px 9%}
+.hero-copy{max-width:560px}.eyebrow{font-size:11px;letter-spacing:4px;color:#dfc48f;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,7vw,78px);line-height:1.02;margin:20px 0}
+.hero p{color:#ddd7ca;line-height:1.8;max-width:440px;font-size:15px}
+.goldbtn{display:inline-block;background:var(--gold);color:#17140f;padding:15px 25px;border:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:18px;font-weight:bold}
+.section{padding:65px 6%}.section-head{text-align:center;margin-bottom:35px}.section-head small{letter-spacing:3px;color:var(--gold);font-size:10px}.section-head h2{font-family:Georgia,serif;font-weight:400;font-size:36px;margin:12px 0}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:var(--cream);padding:22px 8px;text-align:center;border:1px solid transparent;transition:.2s}.cat:hover{border-color:var(--gold)}.cat .emoji{font-size:30px;display:block;margin-bottom:12px}.cat b{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px;flex-wrap:wrap}.search{padding:12px 14px;border:1px solid var(--line);min-width:220px;max-width:100%;outline-color:var(--gold)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;padding:10px 13px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.filter.active,.filter:hover{background:#171715;color:#fff;border-color:#171715}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{min-width:0}.visual{height:245px;background:linear-gradient(145deg,#eeece6,#d9d2c5);display:grid;place-items:center;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(120,100,65,.2);border-radius:50%}.product-symbol{font-size:75px;filter:drop-shadow(0 13px 8px #0002);z-index:1}.tag{position:absolute;top:12px;left:12px;background:#171715;color:#e6d2a9;padding:6px 8px;font-size:9px;letter-spacing:1px}.product-info{padding:13px 2px}.product-info small{color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.product-info h3{font-family:Georgia,serif;font-weight:400;font-size:18px;margin:7px 0}.price{font-size:13px;font-weight:bold}.add{float:right;border:1px solid var(--gold);background:white;padding:8px 11px;font-size:10px;letter-spacing:1px}.add:hover{background:var(--gold)}
+.promise{background:#171715;color:#fff;padding:42px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}.promise b{font-family:Georgia,serif;font-size:19px;font-weight:400}.promise p{font-size:11px;color:#bdb8ae;line-height:1.6}
+footer{background:#0c0c0b;color:#eee;padding:42px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlogo{font-family:Georgia,serif;letter-spacing:5px;font-size:25px}footer p{color:#aaa;font-size:11px;line-height:1.7;max-width:320px}.fineprint{font-size:10px;color:#777;border-top:1px solid #292929;padding-top:15px;margin-top:22px;width:100%}
+.overlay{position:fixed;inset:0;background:#0008;z-index:10;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:white;padding:25px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer h2{font-family:Georgia,serif;font-weight:400}.close{border:0;background:none;font-size:25px}.cart-row{display:flex;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row small{display:block;color:var(--muted);margin-top:5px}.remove{border:0;background:none;color:#9b6c42;font-size:11px}.total{display:flex;justify-content:space-between;margin:22px 0;font-weight:bold}.checkout{width:100%;background:#171715;color:#fff;border:0;padding:16px;letter-spacing:2px;font-size:11px}.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:35px 0}
+@media(max-width:850px){nav{display:none}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.visual{height:210px}}
+@media(max-width:480px){header{padding:0 4%;height:65px}.logo{font-size:23px}.hero{min-height:420px;padding:50px 7%}.section{padding:48px 5%}.products{gap:13px}.visual{height:170px}.product-symbol{font-size:58px}.promise{grid-template-columns:1fr;gap:8px}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="announcement">A NEW EXPRESSION OF EVERYDAY LUXURY · WELCOME TO LUXORA</div>
+<header>
+  <a class="logo" href="#">LUX<span>O</span>RA</a>
+  <nav><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#about">Our Promise</a></nav>
+  <div class="actions"><button class="iconbtn" aria-label="Shopping bag" onclick="openCart()">♧<span class="count" id="cartCount">0</span></button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">The LUXORA edit · 2026</div>
+ <h1>Luxury is in<br>the details.</h1>
+ <p>Discover statement accessories and elevated essentials, thoughtfully selected for your everyday style.</p>
+ <a class="goldbtn" href="#shop">Explore the collection</a></div>
+</section>
+<section class="section" id="collections">
+ <div class="section-head"><small>CURATED CATEGORIES</small><h2>Find your signature</h2></div>
+ <div class="categories">
+  <a class="cat" href="#shop" onclick="choose('Sunglasses')"><span class="emoji">😎</span><b>Sunglasses</b></a>
+  <a class="cat" href="#shop" onclick="choose('Watches')"><span class="emoji">⌚</span><b>Watches</b></a>
+  <a class="cat" href="#shop" onclick="choose('Bags')"><span class="emoji">👜</span><b>Bags</b></a>
+  <a class="cat" href="#shop" onclick="choose('Shoes')"><span class="emoji">👟</span><b>Shoes</b></a>
+  <a class="cat" href="#shop" onclick="choose('Fashion')"><span class="emoji">🧥</span><b>Fashion</b></a>
+  <a class="cat" href="#shop" onclick="choose('Accessories')"><span class="emoji">💍</span><b>Accessories</b></a>
+ </div>
+</section>
+<section class="section" id="shop" style="background:#fbfaf7">
+ <div class="section-head"><small>THE LUXORA COLLECTION</small><h2>Shop the edit</h2></div>
+ <div class="toolbar"><input class="search" id="search" placeholder="Search products..." oninput="render()">
+ <div class="filters" id="filters"></div></div>
+ <div class="products" id="products"></div>
+</section>
+<section class="promise" id="about">
+ <div><b>Considered Style</b><p>Versatile pieces selected to complement your personal style.</p></div>
+ <div><b>Clear & Honest</b><p>Accurate product details, transparent pricing and clear policies.</p></div>
+ <div><b>Customer First</b><p>Helpful support from browsing through delivery.</p></div>
+</section>
+</main>
+<footer><div><div class="footlogo">LUXORA</div><p>Luxury Lifestyle. Extraordinary Style.<br>A modern destination for elevated everyday finds.</p></div>
+<div><b style="font-family:Georgia,serif;font-weight:400">Customer care</b><p>
+Hrishikesh Kumar Chaurasia<br>
+Phone: <a href="tel:+917003410205">+91 70034 10205</a><br>
+WhatsApp: <a href="https://wa.me/917003410205" target="_blank" rel="noopener">Chat with LUXORA</a>
+</p></div>
+<div class="fineprint">© 2026 LUXORA. Demo storefront. Product names, prices and availability shown are sample content and must be updated before launch.</div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+ <div class="drawer-head"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+ <button class="checkout" onclick="checkout()">CONTINUE TO CHECKOUT</button>
+ <a class="goldbtn" style="display:block;text-align:center;width:100%" href="https://wa.me/917003410205?text=Hello%20LUXORA%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">ORDER ON WHATSAPP</a>
+ <p class="notice">Demo only: checkout and payments are not connected yet. Orders can be discussed on WhatsApp; confirm product availability, delivery charges and payment directly before accepting an order.</p>
+</aside></div>
+<script>
+const products=[
+{id:1,name:"Sculpted Frame Sunglasses",cat:"Sunglasses",price:1499,emoji:"🕶️",tag:"BESTSELLER"},
+{id:2,name:"Aurelia Minimal Watch",cat:"Watches",price:3299,emoji:"⌚",tag:"NEW"},
+{id:3,name:"Everyday Structured Tote",cat:"Bags",price:2499,emoji:"👜",tag:"POPULAR"},
+{id:4,name:"Monochrome Street Sneakers",cat:"Shoes",price:2899,emoji:"👟",tag:"NEW"},
+{id:5,name:"Signature Evening Jacket",cat:"Fashion",price:3999,emoji:"🧥",tag:"LIMITED"},
+{id:6,name:"Golden Line Bracelet",cat:"Accessories",price:999,emoji:"📿",tag:"GIFT PICK"},
+{id:7,name:"Modern Smartwatch",cat:"Watches",price:2799,emoji:"⌚",tag:"FEATURED"},
+{id:8,name:"Classic Travel Wallet",cat:"Accessories",price:1199,emoji:"👝",tag:"ESSENTIAL"}
+];
+let cart=[],active="All";
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function choose(c){active=c;renderFilters();render()}
+function renderFilters(){let cats=["All","Sunglasses","Watches","Bags","Shoes","Fashion","Accessories"];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${active===c?'active':''}" onclick="choose('${c}')">${c}</button>`).join("")}
+function render(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(active==="All"||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="visual"><span class="tag">${p.tag}</span><span class="product-symbol">${p.emoji}</span></div><div class="product-info"><small>${p.cat}</small><h3>${p.name}</h3><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">ADD +</button></div></article>`).join(""):'<p class="empty">No products found. Try another search.</p>'}
+function add(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="cart-row"><div><b>${p.name}</b><small>${money(p.price)} × ${x.qty}</small></div><div><b>${money(p.price*x.qty)}</b><br><button class="remove" onclick="removeItem(${p.id})">Remove</button></div></div>`}).join(""):'<div class="empty">Your bag is waiting for something special.</div>';document.getElementById("subtotal").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0))}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("show");updateCart()}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function checkout(){alert("This is a demo storefront. To accept real orders, connect a secure checkout/payment provider and configure shipping, taxes, policies and customer support.");}
+renderFilters();render();updateCart();
+</script>
+</body></html>
